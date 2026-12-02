@@ -1,0 +1,19 @@
+\set ON_ERROR_STOP on
+\pset pager off
+\encoding UTF8
+BEGIN ISOLATION LEVEL REPEATABLE READ;
+SET LOCAL statement_timeout='10min';
+SET LOCAL lock_timeout='10s';
+\ir 00_prepare.sql
+\ir 01_initial_sepsis.sql
+\ir 02_icu_and_age.sql
+\ir 03_aki_onset.sql
+\ir 04_time_eligibility.sql
+\ir 05_first_eligible_stay.sql
+\ir 06_exclude_prior_aki.sql
+\ir 07_prediction_eligibility.sql
+\ir 08_final_cohort.sql
+\ir 09_flow_and_outcomes.sql
+\ir 10_verify.sql
+\ir 11_summary.sql
+COMMIT;
